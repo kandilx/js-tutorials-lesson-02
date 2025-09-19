@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson: Interactive Rock–Paper–Scissors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base font settings */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc; /* slate-50 */
+      }
+
+      /* Custom styles for code blocks and active states */
+      pre,
+      code,
+      .code-snippet {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Smooth transitions for interactive elements */
+      .nav-link,
+      button {
+        transition: all 0.2s ease-in-out;
+      }
+
+      .nav-link.active {
+        background-color: #eef2ff; /* indigo-100 */
+        color: #4338ca; /* indigo-700 */
+        font-weight: 600;
+      }
+
+      /* Basic animation for content fade-in */
+      .content-section {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Styles for enhanced code blocks */
+      .code-container {
+        position: relative;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background-color: #334155; /* slate-700 */
+        color: #cbd5e1; /* slate-300 */
+        border: 1px solid #475569; /* slate-600 */
+        padding: 0.25rem 0.6rem;
+        font-size: 0.75rem;
+        border-radius: 0.375rem;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out, background-color 0.2s;
+      }
+      .code-container:hover .copy-btn {
+        opacity: 1;
+      }
+      .copy-btn:hover {
+        background-color: #475569; /* slate-600 */
+        color: #f1f5f9; /* slate-100 */
+      }
+      .copy-btn.copied {
+        background-color: #16a34a; /* green-600 */
+        color: white;
+      }
+
+      /* Simulated Syntax Highlighting */
+      .token.comment {
+        color: #94a3b8;
+      } /* slate-400 */
+      .token.keyword {
+        color: #c084fc;
+      } /* purple-400 */
+      .token.string {
+        color: #93c5fd;
+      } /* blue-300 */
+      .token.number {
+        color: #fbbf24;
+      } /* amber-400 */
+      .token.function {
+        color: #6ee7b7;
+      } /* emerald-300 */
+      .token.operator {
+        color: #f472b6;
+      } /* pink-400 */
+      .token.punctuation {
+        color: #64748b;
+      } /* slate-500 */
+      .token.variable {
+        color: #e2e8f0;
+      } /* slate-200 */
+      .token.tag {
+        color: #f87171;
+      } /* red-400 */
+      .token.attribute {
+        color: #fb923c;
+      } /* orange-400 */
+    </style>
+  </head>
+  <body class="bg-slate-100 text-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row">
+      <!-- Left Column: Sticky Navigation -->
+      <aside
+        class="w-full md:w-1/4 lg:w-1/5 p-4 md:p-6 lg:p-8 border-b md:border-b-0 md:border-r border-slate-200 bg-white md:bg-transparent"
+      >
+        <div class="sticky top-0 pt-8">
+          <h2 class="text-lg font-bold text-slate-900 mb-1">Lesson Plan</h2>
+          <p class="text-sm text-slate-500 mb-6">Rock–Paper–Scissors Game</p>
+          <nav id="sidebar-nav" class="space-y-1">
+            <h3
+              class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-2 px-3"
+            >
+              Lesson Steps
+            </h3>
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100 active"
+              data-target="step-intro"
+              >Introduction</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-0"
+              >Learning Objectives</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-js-crash-course"
+              >JS Crash Course</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-1"
+              >Setup</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-2"
+              >Algorithm</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-3"
+              >Game Logic</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-4"
+              >Debugging</a
+            >
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="step-5"
+              >Session Recap</a
+            >
+
+            <h3
+              class="text-xs font-semibold text-slate-500 uppercase tracking-wider pt-6 mb-2 px-3"
+            >
+              Exercises
+            </h3>
+            <a
+              href="#"
+              class="nav-link block px-3 py-2 rounded-md text-slate-600 hover:bg-slate-100"
+              data-target="exercises"
+              >Practice Exercises</a
+            >
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Right Column: Main Content -->
+      <main
+        id="main-content"
+        class="w-full md:w-3/4 lg:w-4/5 bg-white min-h-screen p-4 md:p-8 lg:p-12 md:rounded-tl-xl shadow-sm border-l border-slate-200"
+      >
+        <!-- Content sections will be dynamically shown/hidden here -->
+        <section id="step-intro" class="content-section prose max-w-none">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              Welcome to the Game!
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              Build the classic game of Rock, Paper, Scissors and learn the
+              fundamentals of web development.
+            </p>
+          </div>
+
+          <div class="flex justify-center my-8 space-x-4 text-5xl">
+            <span
+              class="p-4 bg-slate-100 rounded-xl transition-transform hover:scale-110"
+              >✊</span
+            >
+            <span
+              class="p-4 bg-slate-100 rounded-xl transition-transform hover:scale-110"
+              >✋</span
+            >
+            <span
+              class="p-4 bg-slate-100 rounded-xl transition-transform hover:scale-110"
+              >✌️</span
+            >
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M15.5 2H8.6c-.4 0-.8.2-1.1.5-.3.3-.5.7-.5 1.1V21c0 .4.2.8.5 1.1.3.3.7.5 1.1.5h7.8c.4 0 .8-.2 1.1-.5.3-.3.5-.7.5-1.1V3.6c0-.4-.2-.8-.5-1.1-.3-.3-.7-.5-1.1-.5z"
+              ></path>
+              <path d="M12 18h.01"></path>
+            </svg>
+            <span>The Rules of the Game</span>
+          </h3>
+          <p>The rules are simple and form the basis of our game's logic:</p>
+          <ul class="list-disc pl-5 space-y-2 mt-4 text-slate-700">
+            <li><strong>Rock</strong> crushes <strong>Scissors</strong>.</li>
+            <li><strong>Scissors</strong> cuts <strong>Paper</strong>.</li>
+            <li><strong>Paper</strong> covers <strong>Rock</strong>.</li>
+          </ul>
+          <p>
+            If both players choose the same item, it's a tie. In this lesson,
+            you'll play against the computer, which will make a random choice
+            each round. Let's get started!
+          </p>
+        </section>
+
+        <section id="step-0" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              🎯 Learning Objectives
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              By the end of this session, you'll master the essential skills
+              needed to build interactive web applications — from JavaScript
+              fundamentals to designing game logic and updating the UI.
+            </p>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            This lesson blends language fundamentals, DOM interaction, and
+            problem-solving so you can build a working Rock–Paper–Scissors game
+            and apply the same patterns to other projects.
+          </p>
+
+          <div class="not-prose grid md:grid-cols-2 gap-6 mt-8">
+            <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg">
+              <h4 class="font-semibold text-slate-800 mb-4 flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="mr-2 text-indigo-500"
+                >
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                JavaScript Programming Fundamentals
+              </h4>
+              <ul class="list-disc pl-5 text-sm space-y-2 text-slate-600">
+                <li>
+                  Declare and use <strong>variables</strong> with
+                  <code class="code-snippet">let</code> and
+                  <code class="code-snippet">const</code>.
+                </li>
+                <li>
+                  Organize data with <strong>arrays</strong> and access elements
+                  by index.
+                </li>
+                <li>
+                  Apply <strong>conditional logic</strong> using
+                  <code class="code-snippet">if/else</code> and logical
+                  operators.
+                </li>
+                <li>
+                  Generate <strong>random numbers</strong> with
+                  <code class="code-snippet">Math.random()</code> and
+                  <code class="code-snippet">Math.floor()</code>.
+                </li>
+                <li>
+                  Use <strong>template literals</strong> for dynamic strings.
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg">
+              <h4 class="font-semibold text-slate-800 mb-4 flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="mr-2 text-indigo-500"
+                >
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                </svg>
+                DOM Manipulation & Interactivity
+              </h4>
+              <ul class="list-disc pl-5 text-sm space-y-2 text-slate-600">
+                <li>
+                  Select elements with
+                  <code class="code-snippet">getElementById</code>,
+                  <code class="code-snippet">querySelector</code>, and
+                  <code class="code-snippet">querySelectorAll</code>.
+                </li>
+                <li>
+                  Handle user input with <strong>event listeners</strong> and
+                  button clicks.
+                </li>
+                <li>
+                  Update the UI by changing
+                  <code class="code-snippet">textContent</code> and toggling
+                  classes.
+                </li>
+                <li>
+                  Store small bits of UI state using
+                  <strong>data attributes</strong>.
+                </li>
+                <li>
+                  Reflect application state in the DOM (score updates, result
+                  messages).
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg">
+              <h4 class="font-semibold text-slate-800 mb-4 flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="mr-2 text-indigo-500"
+                >
+                  <path
+                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Problem-Solving & Algorithm Design
+              </h4>
+              <ul class="list-disc pl-5 text-sm space-y-2 text-slate-600">
+                <li>
+                  Break down the game into
+                  <strong>discrete steps</strong> (event → generate → compare →
+                  update).
+                </li>
+                <li>
+                  Design clear <strong>comparison logic</strong> to determine
+                  winners and ties.
+                </li>
+                <li>
+                  Anticipate and handle <strong>edge cases</strong> (invalid
+                  input, ties, max score).
+                </li>
+                <li>
+                  Debug with <code class="code-snippet">console.log()</code> and
+                  browser dev tools.
+                </li>
+                <li>
+                  Iterate on solutions: start simple, then add features (reset,
+                  best-of-n).
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg">
+              <h4 class="font-semibold text-slate-800 mb-4 flex items-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="mr-2 text-indigo-500"
+                >
+                  <path
+                    d="M14.5 10.5c.1-.3.2-.5.2-.8a2.3 2.3 0 0 0-1-1.9 2.4 2.4 0 0 0-2.3-1 2.3 2.3 0 0 0-2.1 1.2"
+                  ></path>
+                  <path
+                    d="M18 13.5c.1-.3.2-.5.2-.8a2.3 2.3 0 0 0-1-1.9 2.4 2.4 0 0 0-2.3-1 2.3 2.3 0 0 0-2.1 1.2"
+                  ></path>
+                  <path d="M6 18c-1.6 0-3-1.4-3-3s1.4-3 3-3h1"></path>
+                  <path d="M6 6c-1.6 0-3 1.4-3 3s1.4 3 3 3h1"></path>
+                  <path d="M18 6c1.6 0 3 1.4 3 3s-1.4 3-3 3h-1"></path>
+                  <path d="m4.1 15.1 1.8-1.8"></path>
+                  <path d="m18.1 9.1 1.8-1.8"></path>
+                  <path d="m19.9 15.1-1.8-1.8"></path>
+                  <path d="m5.9 9.1-1.8-1.8"></path>
+                  <path d="m12 12 4 4"></path>
+                </svg>
+                Web Development Best Practices
+              </h4>
+              <ul class="list-disc pl-5 text-sm space-y-2 text-slate-600">
+                <li>
+                  Structure HTML with <strong>semantic elements</strong> and
+                  clear IDs for interactive parts.
+                </li>
+                <li>
+                  Write <strong>clean, readable code</strong> and choose
+                  meaningful variable names.
+                </li>
+                <li>
+                  Organize JS into <strong>small functions</strong> for clarity
+                  and reuse.
+                </li>
+                <li>
+                  Prefer modern features (arrow functions,
+                  <code class="code-snippet">forEach</code>) where appropriate.
+                </li>
+                <li>
+                  Keep concerns separated: HTML for structure, CSS for
+                  presentation, JS for behavior.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="not-prose bg-indigo-50 border-l-4 border-indigo-400 p-6 my-8 rounded-r-lg"
+          >
+            <h4 class="flex items-center font-bold text-indigo-800">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mr-2"
+              >
+                <path
+                  d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"
+                ></path>
+              </svg>
+              Real-World Applications
+            </h4>
+            <p class="text-indigo-700 mt-2 leading-relaxed">
+              These skills transfer directly to building interactive websites
+              and applications. The same patterns—handling user input, updating
+              displays, managing state, and implementing logic—are used in more
+              complex projects like e-commerce carts, simple simulations, and
+              interactive UIs.
+            </p>
+          </div>
+        </section>
+
+        <section
+          id="step-js-crash-course"
+          class="content-section prose max-w-none hidden"
+        >
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              JavaScript Crash Course
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              A quickstart guide for programmers new to JavaScript's syntax and
+              web environment.
+            </p>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              ></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>1. Variables: `let` and `const`</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            In modern JavaScript, we avoid using `var`. Instead, we use `let`
+            for variables that can be reassigned and `const` for constants that
+            cannot. This block-scoping behavior prevents common bugs.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// Use 'let' for values that will change.</span>
+<span class="token keyword">let</span> <span class="token variable">score</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token variable">score</span> <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> <span class="token comment">// This is valid.</span>
+
+<span class="token comment">// Use 'const' for values that will not be reassigned.</span>
+<span class="token keyword">const</span> <span class="token variable">winningScore</span> <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">;</span>
+<span class="token comment">// winningScore = 6; // This would throw an error.</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <path d="M11 3H3v8"></path>
+            </svg>
+            <span>2. The Document Object Model (DOM)</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            The DOM is a tree-like representation of your HTML page.
+            JavaScript's primary role in the browser is to interact with the DOM
+            to make pages dynamic by selecting and manipulating elements.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// Select a single element by its ID (fastest).</span>
+<span class="token keyword">const</span> <span class="token variable">scoreDisplay</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">'score'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Select the first element that matches a CSS selector.</span>
+<span class="token keyword">const</span> <span class="token variable">firstButton</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">querySelector</span><span class="token punctuation">(</span><span class="token string">'.choice'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Select all elements that match a CSS selector (returns a list).</span>
+<span class="token keyword">const</span> <span class="token variable">allButtons</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">querySelectorAll</span><span class="token punctuation">(</span><span class="token string">'.choice'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+          </div>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// Change the text content (safe, treats text as text).</span>
+<span class="token variable">scoreDisplay</span><span class="token punctuation">.</span><span class="token variable">textContent</span> <span class="token operator">=</span> <span class="token string">'Player: 1 | Computer: 0'</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Change an element's style.</span>
+<span class="token variable">scoreDisplay</span><span class="token punctuation">.</span><span class="token variable">style</span><span class="token punctuation">.</span><span class="token variable">color</span> <span class="token operator">=</span> <span class="token string">'blue'</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Add or remove CSS classes.</span>
+<span class="token variable">firstButton</span><span class="token punctuation">.</span><span class="token variable">classList</span><span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span><span class="token string">'active'</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>3. Functions: Regular vs. Arrow</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            JavaScript has two common syntaxes for functions. Arrow functions
+            are more concise and their handling of the
+            <code class="code-snippet">this</code> keyword is often more
+            predictable in modern applications.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// Regular Function</span>
+<span class="token keyword">function</span> <span class="token function">calculateSum</span><span class="token punctuation">(</span><span class="token variable">a</span><span class="token punctuation">,</span> <span class="token variable">b</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> <span class="token variable">a</span> <span class="token operator">+</span> <span class="token variable">b</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Arrow Function (concise)</span>
+<span class="token keyword">const</span> <span class="token function">multiply</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token variable">a</span><span class="token punctuation">,</span> <span class="token variable">b</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token variable">a</span> <span class="token operator">*</span> <span class="token variable">b</span><span class="token punctuation">;</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+              ></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>4. Conditional Logic &amp; Operators</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            Making decisions is fundamental. The `if...else` structure is
+            similar to other languages. JavaScript also heavily uses logical
+            operators for concise checks.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">score</span> <span class="token operator">=</span> <span class="token number">85</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">score</span> <span class="token operator">>=</span> <span class="token number">90</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Grade: A'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">score</span> <span class="token operator">>=</span> <span class="token number">80</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Grade: B'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Grade: C or lower'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Logical AND (&amp;&amp;): both sides must be true.</span>
+<span class="token keyword">const</span> <span class="token variable">isLoggedIn</span> <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token variable">hasAdminRole</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">isLoggedIn</span> <span class="token operator">&&</span> <span class="token variable">hasAdminRole</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'Welcome, Admin!'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// This will not run</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Logical OR (||): at least one side must be true.</span>
+<span class="token keyword">const</span> <span class="token variable">hasEditorRole</span> <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">hasAdminRole</span> <span class="token operator">||</span> <span class="token variable">hasEditorRole</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'You can edit content.'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// This will run</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+          <p class="mt-4">
+            The
+            <strong><code class="code-snippet">switch</code> statement</strong>
+            is a cleaner alternative to a long
+            <code class="code-snippet">if...else if</code> chain when checking a
+            single variable against multiple possible values.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">playerChoice</span> <span class="token operator">=</span> <span class="token string">'paper'</span><span class="token punctuation">;</span>
+<span class="token keyword">switch</span> <span class="token punctuation">(</span><span class="token variable">playerChoice</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">case</span> <span class="token string">'rock'</span><span class="token punctuation">:</span>
+    <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'You picked ✊'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">break</span><span class="token punctuation">;</span> <span class="token comment">// 'break' is crucial to exit the switch</span>
+  <span class="token keyword">case</span> <span class="token string">'paper'</span><span class="token punctuation">:</span>
+    <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'You picked ✋'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">break</span><span class="token punctuation">;</span>
+  <span class="token keyword">default</span><span class="token punctuation">:</span> <span class="token comment">// Runs if no other case matches</span>
+    <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">'You picked scissors ✌️'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>5. Arrays and Objects</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            These data structures work similarly to other languages. Arrays are
+            ordered lists, while objects are collections of key-value pairs.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// Arrays: Ordered lists of values</span>
+<span class="token keyword">const</span> <span class="token variable">choices</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'rock'</span><span class="token punctuation">,</span> <span class="token string">'paper'</span><span class="token punctuation">,</span> <span class="token string">'scissors'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token variable">choices</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Outputs: 'rock'</span>
+
+<span class="token comment">// Objects: Key-value pairs for related data</span>
+<span class="token keyword">const</span> <span class="token variable">gameState</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token variable">playerScore</span><span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">,</span>
+  <span class="token variable">computerScore</span><span class="token punctuation">:</span> <span class="token number">0</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token variable">gameState</span><span class="token punctuation">.</span><span class="token variable">playerScore</span><span class="token operator">++</span><span class="token punctuation">;</span> <span class="token comment">// Increment the score</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"></path>
+              <path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"></path>
+              <path d="m17 12-4-3v6l4-3z"></path>
+            </svg>
+            <span>6. Looping and Iteration</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            JavaScript provides several ways to loop through data, each suited
+            for different scenarios.
+          </p>
+          <p class="mt-4">
+            <strong>Classic <code class="code-snippet">for</code> loop:</strong>
+            Best when you need to know the index and have a clear start and end
+            condition. It consists of an initializer, a condition, and an
+            incrementor.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> <span class="token variable">i</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token variable">i</span> <span class="token operator"><</span> <span class="token number">3</span><span class="token punctuation">;</span> <span class="token variable">i</span><span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">`Counting: </span><span class="token variable">${</span><span class="token variable">i</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Outputs "Counting: 0", "Counting: 1", "Counting: 2"</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+          <p class="mt-4">
+            <strong><code class="code-snippet">for...of</code> loop:</strong>
+            The modern and preferred way to loop over iterable values like
+            arrays. It gives you the value directly, which is often cleaner.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">fruits</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'apple'</span><span class="token punctuation">,</span> <span class="token string">'banana'</span><span class="token punctuation">,</span> <span class="token string">'cherry'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token variable">fruit</span> <span class="token keyword">of</span> <span class="token variable">fruits</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token variable">fruit</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Outputs 'apple', then 'banana', then 'cherry'</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+          <p class="mt-4">
+            <strong><code class="code-snippet">forEach</code> method:</strong>
+            An array method that executes a function for each element. Very
+            common for attaching event listeners to a group of elements.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">buttons</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">querySelectorAll</span><span class="token punctuation">(</span><span class="token string">'.choice'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token variable">buttons</span><span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token variable">button</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+  <span class="token comment">// This code runs for each button found on the page.</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+          </div>
+          <p class="mt-4">
+            <strong><code class="code-snippet">for...in</code> loop:</strong>
+            Used to iterate over the keys (or property names) of an object. It's
+            best to avoid using this for arrays.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">user</span> <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token variable">name</span><span class="token punctuation">:</span> <span class="token string">'Alex'</span><span class="token punctuation">,</span> <span class="token variable">role</span><span class="token punctuation">:</span> <span class="token string">'editor'</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> <span class="token variable">key</span> <span class="token keyword">in</span> <span class="token variable">user</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">`</span><span class="token variable">${</span><span class="token variable">key</span><span class="token variable">}</span><span class="token string">: </span><span class="token variable">${</span><span class="token variable">user</span><span class="token punctuation">[</span><span class="token variable">key</span><span class="token punctuation">]</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// Outputs "name: Alex", "role: editor"</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+              ></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>7. Template Literals</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            Template literals provide an easy way to embed expressions inside
+            strings, using backticks (<code>`</code>) instead of single or
+            double quotes. They make string formatting much cleaner.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">playerName</span> <span class="token operator">=</span> <span class="token string">'Maria'</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token variable">playerScore</span> <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+
+<span class="token comment">// The old way (concatenation)</span>
+<span class="token keyword">const</span> <span class="token variable">oldMessage</span> <span class="token operator">=</span> <span class="token string">'Player: '</span> <span class="token operator">+</span> <span class="token variable">playerName</span> <span class="token operator">+</span> <span class="token string">' | Score: '</span> <span class="token operator">+</span> <span class="token variable">playerScore</span><span class="token punctuation">;</span>
+
+<span class="token comment">// The new way (template literals)</span>
+<span class="token keyword">const</span> <span class="token variable">newMessage</span> <span class="token operator">=</span> <span class="token string">`Player: </span><span class="token variable">${</span><span class="token variable">playerName</span><span class="token variable">}</span><span class="token string"> | Score: </span><span class="token variable">${</span><span class="token variable">playerScore</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">;</span>
+<span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token variable">newMessage</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// "Player: Maria | Score: 10"</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="m13 2-3 3-3-3-3 3-3-3 3 3-3 3 3-3 3 3 3-3 3 3-3-3 3 3z"
+              ></path>
+              <path
+                d="m21 2-3 3-3-3-3 3-3-3 3 3-3 3 3-3 3 3 3-3 3 3-3-3 3 3z"
+              ></path>
+              <path
+                d="m13 12-3 3-3-3-3 3-3-3 3 3-3 3 3-3 3 3 3-3 3 3-3-3 3 3z"
+              ></path>
+              <path
+                d="m21 12-3 3-3-3-3 3-3-3 3 3-3 3 3-3 3 3 3-3 3 3-3-3 3 3z"
+              ></path>
+            </svg>
+            <span>8. Random Number Generation</span>
+          </h3>
+          <p class="text-slate-700 leading-relaxed">
+            JavaScript's <code class="code-snippet">Math</code> object provides
+            tools for mathematical operations. For our game, we need to generate
+            a random index for our
+            <code class="code-snippet">choices</code> array using a common
+            pattern.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token keyword">const</span> <span class="token variable">choices</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">'rock'</span><span class="token punctuation">,</span> <span class="token string">'paper'</span><span class="token punctuation">,</span> <span class="token string">'scissors'</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 1. Math.random() gives a float between 0 (inclusive) and 1 (exclusive).</span>
+<span class="token comment">//    Example: 0.8123...</span>
+<span class="token keyword">const</span> <span class="token variable">randomFloat</span> <span class="token operator">=</span> <span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 2. Multiply by the array's length (3) to get a number from 0 to 2.999...</span>
+<span class="token comment">//    Example: 0.8123 * 3 = 2.4369...</span>
+<span class="token keyword">const</span> <span class="token variable">scaled</span> <span class="token operator">=</span> <span class="token variable">randomFloat</span> <span class="token operator">*</span> <span class="token variable">choices</span><span class="token punctuation">.</span><span class="token variable">length</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 3. Math.floor() removes the decimal, resulting in an integer: 0, 1, or 2.</span>
+<span class="token comment">//    Example: Math.floor(2.4369) becomes 2.</span>
+<span class="token keyword">const</span> <span class="token variable">randomIndex</span> <span class="token operator">=</span> <span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token variable">scaled</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 4. Use the random index to select an element.</span>
+<span class="token keyword">const</span> <span class="token variable">computerChoice</span> <span class="token operator">=</span> <span class="token variable">choices</span><span class="token punctuation">[</span><span class="token variable">randomIndex</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token variable">computerChoice</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// e.g., 'scissors'</span></code></pre>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path d="m12 14 4-4"></path>
+              <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+            </svg>
+            <span>9. Conditionals: Ternary and Short-Circuit</span>
+          </h3>
+          <p>
+            Beyond `if/else`, JavaScript developers frequently use more concise
+            forms for decision making:
+          </p>
+          <ul class="list-disc pl-5 space-y-4 mt-4">
+            <li>
+              <strong
+                >Ternary Operator (<code class="code-snippet">? :</code
+                >):</strong
+              >
+              A compact, one-line if/else statement.
+              <div class="code-container">
+                <button class="copy-btn">Copy</button>
+                <pre
+                  class="bg-slate-900 text-white p-4 rounded-lg mt-2"
+                ><code class="language-javascript"><span class="token comment">// condition ? valueIfTrue : valueIfFalse;</span>
+<span class="token keyword">const</span> <span class="token variable">winner</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token variable">playerScore</span> <span class="token operator">></span> <span class="token variable">computerScore</span><span class="token punctuation">)</span> <span class="token operator">?</span> <span class="token string">"Player is winning 🎉"</span> <span class="token punctuation">:</span> <span class="token string">"Computer is winning 🤖"</span><span class="token punctuation">;</span></code></pre>
+              </div>
+            </li>
+            <li>
+              <strong
+                >Short-Circuit Evaluation (<code class="code-snippet">&&</code>
+                and <code class="code-snippet">||</code>):</strong
+              >
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li>
+                  <code class="code-snippet">&&</code> (AND): Executes the right
+                  side only if the left side is true. Perfect for conditionally
+                  showing something. <br /><code class="code-snippet text-sm"
+                    >playerScore === 5 && console.log("Game Over! 🎮");</code
+                  >
+                </li>
+                <li>
+                  <code class="code-snippet">||</code> (OR): Provides a fallback
+                  or default value. Uses the right side if the left side is
+                  "falsy". <br /><code class="code-snippet text-sm"
+                    >const displayName = username || "Guest";</code
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+              ></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            <span>10. Strict Equality (===) vs. Loose Equality (==)</span>
+          </h3>
+          <p>
+            It's highly recommended to use the
+            <strong
+              >strict equality operator (<code class="code-snippet">===</code
+              >)</strong
+            >. It checks if two values are equal *without* performing type
+            conversion, which prevents unexpected bugs.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg mt-2"
+            ><code class="language-javascript"><span class="token number">5</span> <span class="token operator">===</span> <span class="token string">"5"</span>  <span class="token comment">// false (number is not a string)</span>
+<span class="token number">5</span> <span class="token operator">==</span> <span class="token string">"5"</span>   <span class="token comment">// true (string "5" is converted to number 5)</span>
+
+<span class="token number">0</span> <span class="token operator">===</span> <span class="token boolean">false</span> <span class="token comment">// false (number is not a boolean)</span>
+<span class="token number">0</span> <span class="token operator">==</span> <span class="token boolean">false</span>  <span class="token comment">// true (false is converted to 0)</span></code></pre>
+          </div>
+        </section>
+
+        <section id="step-1" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              Setup
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              Every web application starts with a solid HTML structure to define
+              its content and layout.
+            </p>
+          </div>
+
+          <div
+            class="not-prose bg-indigo-50 border-l-4 border-indigo-400 p-6 my-8 rounded-r-lg"
+          >
+            <h4 class="flex items-center font-bold text-indigo-800">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mr-2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line></svg
+              >Sidenote: The DOM
+            </h4>
+            <p class="text-indigo-700 mt-2 leading-relaxed">
+              The HTML you write is loaded by the browser and converted into a
+              tree-like structure called the
+              <strong>Document Object Model (DOM)</strong>. JavaScript can
+              interact with this tree to read, add, change, or remove elements
+              and content. This is how we make web pages interactive!
+            </p>
+          </div>
+
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-html"><span class="token comment">&lt;!-- The basic skeleton of our game page --&gt;</span>
+<span class="token tag">&lt;!DOCTYPE html&gt;</span>
+<span class="token tag">&lt;html <span class="token attribute">lang="en"</span>&gt;</span>
+<span class="token tag">&lt;head&gt;</span>
+  <span class="token comment">&lt;!-- ... metadata ... --&gt;</span>
+<span class="token tag">&lt;/head&gt;</span>
+<span class="token tag">&lt;body&gt;</span>
+  <span class="token tag">&lt;h1&gt;</span>✊ ✋ ✌ Rock–Paper–Scissors<span class="token tag">&lt;/h1&gt;</span>
+  
+  <span class="token tag">&lt;div&gt;</span>
+    <span class="token tag">&lt;button <span class="token attribute">class="choice"</span> <span class="token attribute">data-choice="rock"</span>&gt;</span>✊ Rock<span class="token tag">&lt;/button&gt;</span>
+    <span class="token tag">&lt;button <span class="token attribute">class="choice"</span> <span class="token attribute">data-choice="paper"</span>&gt;</span>✋ Paper<span class="token tag">&lt;/button&gt;</span>
+    <span class="token tag">&lt;button <span class="token attribute">class="choice"</span> <span class="token attribute">data-choice="scissors"</span>&gt;</span>✌ Scissors<span class="token tag">&lt;/button&gt;</span>
+  <span class="token tag">&lt;/div&gt;</span>
+  
+  <span class="token tag">&lt;p <span class="token attribute">id="result"</span>&gt;</span><span class="token tag">&lt;/p&gt;</span>
+  <span class="token tag">&lt;p <span class="token attribute">id="score"</span>&gt;</span>Player: 0 | Computer: 0<span class="token tag">&lt;/p&gt;</span>
+
+  <span class="token comment">&lt;!-- The script is at the end to ensure HTML loads first --&gt;</span>
+  <span class="token tag">&lt;script <span class="token attribute">src="app.js"</span>&gt;</span><span class="token tag">&lt;/script&gt;</span>
+<span class="token tag">&lt;/body&gt;</span>
+<span class="token tag">&lt;/html&gt;</span></code></pre>
+          </div>
+
+          <div
+            class="not-prose bg-slate-50 border border-slate-200 p-6 my-8 rounded-lg"
+          >
+            <h4 class="flex items-center font-semibold text-slate-800">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mr-2 text-indigo-500"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline></svg
+              >Key Takeaways from the HTML
+            </h4>
+            <ul class="list-disc pl-5 mt-3 space-y-2 text-slate-700">
+              <li>
+                <strong>Semantic IDs:</strong> Elements we need to control with
+                JavaScript, like <code class="code-snippet">#result</code> and
+                <code class="code-snippet">#score</code>, are given unique IDs
+                for easy selection.
+              </li>
+              <li>
+                <strong>Classes for Groups:</strong> All choice buttons share
+                the <code class="code-snippet">.choice</code> class, allowing us
+                to select them all at once.
+              </li>
+              <li>
+                <strong>Data Attributes:</strong> The
+                <code class="code-snippet">data-choice</code> attribute is a
+                clean way to store custom data (the player's move) directly on
+                an element.
+              </li>
+              <li>
+                <strong>Script Tag:</strong> The
+                <code class="code-snippet">&lt;script&gt;</code> tag is placed
+                at the end of the
+                <code class="code-snippet">&lt;body&gt;</code> to ensure the
+                HTML document is fully loaded before the JavaScript tries to
+                manipulate it.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="step-2" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              Algorithm
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              Before writing complex code, it's crucial to break down the
+              problem into small, manageable steps.
+            </p>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>The Game Plan (Algorithm)</span>
+          </h3>
+          <p>For our game, the process looks like this:</p>
+          <div
+            class="not-prose bg-slate-50 border border-slate-200 p-6 my-6 rounded-lg"
+          >
+            <ol class="list-decimal pl-5 space-y-3 text-slate-700">
+              <li>
+                <strong>Event Trigger:</strong> The process starts when the
+                player clicks a button.
+              </li>
+              <li>
+                <strong>Computer's Move:</strong> The program must then generate
+                a random choice for the computer.
+              </li>
+              <li>
+                <strong>Comparison Logic:</strong> The player's choice is
+                compared against the computer's based on the game's rules.
+                <ul class="list-disc pl-6 mt-2">
+                  <li>If same → tie.</li>
+                  <li>Otherwise → determine winner.</li>
+                </ul>
+              </li>
+              <li>
+                <strong>State Update:</strong> Based on the outcome, the
+                relevant score is increased.
+              </li>
+              <li>
+                <strong>Feedback to User:</strong> The result and the updated
+                scoreboard are displayed on the screen.
+              </li>
+            </ol>
+          </div>
+          <p>
+            By following these steps, we ensure all parts of the game are
+            accounted for in our code.
+          </p>
+        </section>
+
+        <section id="step-3" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              Game Logic
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              This is where we breathe life into our HTML, handling input,
+              determining the winner, and updating the page.
+            </p>
+          </div>
+
+          <div
+            class="not-prose bg-indigo-50 border-l-4 border-indigo-400 p-6 my-8 rounded-r-lg"
+          >
+            <h4 class="flex items-center font-bold text-indigo-800">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="mr-2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line></svg
+              >Sidenote: Accessing the DOM
+            </h4>
+            <p class="text-indigo-700 mt-2 leading-relaxed">
+              To connect our script to the HTML, we select DOM elements. The
+              most common methods are:
+            </p>
+            <ul class="list-disc pl-5 mt-2 text-indigo-700 space-y-2">
+              <li>
+                <code class="code-snippet">document.getElementById("id")</code>:
+                Selects one element by its unique ID. Very fast.
+              </li>
+              <li>
+                <code class="code-snippet"
+                  >document.querySelector("selector")</code
+                >: Selects the <em>first</em> element matching a CSS selector.
+              </li>
+              <li>
+                <code class="code-snippet"
+                  >document.querySelectorAll("selector")</code
+                >: Selects <em>all</em> elements matching a CSS selector,
+                returning a list.
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg overflow-x-auto"
+            ><code class="language-javascript"><span class="token comment">// 1. Select DOM elements</span>
+<span class="token keyword">const</span> <span class="token variable">resultText</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"result"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token variable">scoreText</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"score"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token variable">buttons</span> <span class="token operator">=</span> <span class="token variable">document</span><span class="token punctuation">.</span><span class="token function">querySelectorAll</span><span class="token punctuation">(</span><span class="token string">".choice"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 2. Game state variables</span>
+<span class="token keyword">let</span> <span class="token variable">playerScore</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token keyword">let</span> <span class="token variable">computerScore</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 3. An array of choices</span>
+<span class="token keyword">const</span> <span class="token variable">choices</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token string">"rock"</span><span class="token punctuation">,</span> <span class="token string">"paper"</span><span class="token punctuation">,</span> <span class="token string">"scissors"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 4. Add an event listener to each button</span>
+<span class="token variable">buttons</span><span class="token punctuation">.</span><span class="token function">forEach</span><span class="token punctuation">(</span><span class="token variable">button</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+  <span class="token variable">button</span><span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token variable">playerChoice</span> <span class="token operator">=</span> <span class="token variable">button</span><span class="token punctuation">.</span><span class="token variable">dataset</span><span class="token punctuation">.</span><span class="token variable">choice</span><span class="token punctuation">;</span>
+    <span class="token function">playRound</span><span class="token punctuation">(</span><span class="token variable">playerChoice</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 5. The main game function</span>
+<span class="token keyword">function</span> <span class="token function">playRound</span><span class="token punctuation">(</span><span class="token variable">playerChoice</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token variable">computerChoice</span> <span class="token operator">=</span> <span class="token variable">choices</span><span class="token punctuation">[</span><span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token variable">choices</span><span class="token punctuation">.</span><span class="token variable">length</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword">let</span> <span class="token variable">result</span> <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// 6. Determine the winner</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">playerChoice</span> <span class="token operator">===</span> <span class="token variable">computerChoice</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">result</span> <span class="token operator">=</span> <span class="token string">"It's a tie!"</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>
+    <span class="token punctuation">(</span><span class="token variable">playerChoice</span> <span class="token operator">===</span> <span class="token string">"rock"</span> <span class="token operator">&&</span> <span class="token variable">computerChoice</span> <span class="token operator">===</span> <span class="token string">"scissors"</span><span class="token punctuation">)</span> <span class="token operator">||</span>
+    <span class="token punctuation">(</span><span class="token variable">playerChoice</span> <span class="token operator">===</span> <span class="token string">"paper"</span> <span class="token operator">&&</span> <span class="token variable">computerChoice</span> <span class="token operator">===</span> <span class="token string">"rock"</span><span class="token punctuation">)</span> <span class="token operator">||</span>
+    <span class="token punctuation">(</span><span class="token variable">playerChoice</span> <span class="token operator">===</span> <span class="token string">"scissors"</span> <span class="token operator">&&</span> <span class="token variable">computerChoice</span> <span class="token operator">===</span> <span class="token string">"paper"</span><span class="token punctuation">)</span>
+  <span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">result</span> <span class="token operator">=</span> <span class="token string">`You win! </span><span class="token variable">${</span><span class="token variable">playerChoice</span><span class="token variable">}</span><span class="token string"> beats </span><span class="token variable">${</span><span class="token variable">computerChoice</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">;</span>
+    <span class="token variable">playerScore</span><span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+    <span class="token variable">result</span> <span class="token operator">=</span> <span class="token string">`You lose! </span><span class="token variable">${</span><span class="token variable">computerChoice</span><span class="token variable">}</span><span class="token string"> beats </span><span class="token variable">${</span><span class="token variable">playerChoice</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">;</span>
+    <span class="token variable">computerScore</span><span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// 7. Update the DOM</span>
+  <span class="token variable">resultText</span><span class="token punctuation">.</span><span class="token variable">textContent</span> <span class="token operator">=</span> <span class="token variable">result</span><span class="token punctuation">;</span>
+  <span class="token variable">scoreText</span><span class="token punctuation">.</span><span class="token variable">textContent</span> <span class="token operator">=</span> <span class="token string">`Player: </span><span class="token variable">${</span><span class="token variable">playerScore</span><span class="token variable">}</span><span class="token string"> | Computer: </span><span class="token variable">${</span><span class="token variable">computerScore</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+        </section>
+
+        <section id="step-4" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              Debugging
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              No code is perfect on the first try. Learning to find and fix bugs
+              is a crucial developer skill.
+            </p>
+          </div>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path
+                d="M14.5 10.5c.1-.3.2-.5.2-.8a2.3 2.3 0 0 0-1-1.9 2.4 2.4 0 0 0-2.3-1 2.3 2.3 0 0 0-2.1 1.2"
+              ></path>
+              <path
+                d="M18 13.5c.1-.3.2-.5.2-.8a2.3 2.3 0 0 0-1-1.9 2.4 2.4 0 0 0-2.3-1 2.3 2.3 0 0 0-2.1 1.2"
+              ></path>
+              <path d="M6 18c-1.6 0-3-1.4-3-3s1.4-3 3-3h1"></path>
+              <path d="M6 6c-1.6 0-3 1.4-3 3s1.4 3 3 3h1"></path>
+              <path d="M18 6c1.6 0 3 1.4 3 3s-1.4 3-3 3h-1"></path>
+              <path d="m4.1 15.1 1.8-1.8"></path>
+              <path d="m18.1 9.1 1.8-1.8"></path>
+              <path d="m19.9 15.1-1.8-1.8"></path>
+              <path d="m5.9 9.1-1.8-1.8"></path>
+              <path d="m12 12 4 4"></path>
+            </svg>
+            <span>Use `console.log()` Generously</span>
+          </h3>
+          <p>
+            The simplest yet most powerful debugging tool is
+            <code class="code-snippet">console.log()</code>. You can use it to
+            print the value of any variable at any point in your code to see
+            what's happening under the hood.
+          </p>
+          <div class="code-container">
+            <button class="copy-btn">Copy</button>
+            <pre
+              class="bg-slate-900 text-white p-4 rounded-lg mt-2"
+            ><code class="language-javascript"><span class="token keyword">function</span> <span class="token function">playRound</span><span class="token punctuation">(</span><span class="token variable">playerChoice</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> <span class="token variable">computerChoice</span> <span class="token operator">=</span> <span class="token variable">choices</span><span class="token punctuation">[</span><span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token variable">Math</span><span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token variable">choices</span><span class="token punctuation">.</span><span class="token variable">length</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  
+  <span class="token comment">// Log the choices to the console to verify them!</span>
+  <span class="token variable">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span><span class="token string">`Player chose: </span><span class="token variable">${</span><span class="token variable">playerChoice</span><span class="token variable">}</span><span class="token string">, Computer chose: </span><span class="token variable">${</span><span class="token variable">computerChoice</span><span class="token variable">}</span><span class="token string">`</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  
+  <span class="token comment">// ... rest of the function</span>
+<span class="token punctuation">}</span></code></pre>
+          </div>
+          <p class="mt-4">
+            To see the output, open your browser's developer tools (usually by
+            pressing F12 or right-clicking and selecting "Inspect") and click on
+            the "Console" tab.
+          </p>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Debugging Strategies</span>
+          </h3>
+          <ul class="list-disc pl-5 mt-4 space-y-2">
+            <li>
+              <strong>Isolate the Problem:</strong> Try to figure out which part
+              of the code is failing. Is the click event not firing? Is the
+              score not updating?
+            </li>
+            <li>
+              <strong>Force a Result:</strong> Temporarily hard-code a
+              variable's value to test a specific path in your logic.
+            </li>
+            <li>
+              <strong>Read Error Messages:</strong> The console will often tell
+              you exactly what's wrong and on which line of code the error
+              occurred.
+            </li>
+            <li>
+              <strong>Check Your Selectors:</strong> A common mistake is a typo
+              in an ID or class name, causing your JavaScript selector to return
+              <code class="code-snippet">null</code>.
+            </li>
+          </ul>
+        </section>
+
+        <section id="step-5" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-indigo-50 to-slate-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              ✅ Session Recap
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              Congratulations on building a complete web game! Let's review the
+              key skills you've mastered.
+            </p>
+          </div>
+
+          <p>
+            In this lesson, you've gone from a blank page to a fully functional,
+            interactive application. You've combined HTML structure, JavaScript
+            logic, and CSS styling to create a user experience. These are the
+            core skills of front-end web development.
+          </p>
+
+          <h3
+            class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mt-8 mb-4 border-b pb-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-indigo-500"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Key Takeaways</span>
+          </h3>
+
+          <div class="not-prose grid md:grid-cols-2 gap-4 mt-6">
+            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+              <h4 class="font-semibold text-slate-800">
+                JavaScript Core Concepts
+              </h4>
+              <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
+                <li>
+                  <strong>Variables:</strong> You learned to declare variables
+                  with <code class="code-snippet">let</code> and constants with
+                  <code class="code-snippet">const</code>.
+                </li>
+                <li>
+                  <strong>Data Structures:</strong> You used
+                  <strong>arrays</strong> to store the game choices and
+                  <strong>objects</strong> to manage game state.
+                </li>
+                <li>
+                  <strong>Functions:</strong> You defined and called functions
+                  to organize your code and make it reusable.
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+              <h4 class="font-semibold text-slate-800">Logic & Control Flow</h4>
+              <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
+                <li>
+                  <strong>Conditionals:</strong> You implemented game rules
+                  using <code class="code-snippet">if</code>,
+                  <code class="code-snippet">else if</code>, and logical
+                  operators like
+                  <code class="code-snippet">&amp;&amp;</code> and
+                  <code class="code-snippet">||</code>.
+                </li>
+                <li>
+                  <strong>Loops:</strong> You used the
+                  <code class="code-snippet">forEach</code> loop to efficiently
+                  add event listeners to all game buttons.
+                </li>
+                <li>
+                  <strong>Randomness:</strong> You learned the
+                  <code class="code-snippet">Math.random()</code> and
+                  <code class="code-snippet">Math.floor()</code> pattern to
+                  simulate the computer's choice.
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+              <h4 class="font-semibold text-slate-800">
+                Browser Interaction (DOM)
+              </h4>
+              <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
+                <li>
+                  <strong>Element Selection:</strong> You selected HTML elements
+                  using <code class="code-snippet">getElementById</code> and
+                  <code class="code-snippet">querySelectorAll</code>.
+                </li>
+                <li>
+                  <strong>Event Handling:</strong> You listened for user
+                  actions, specifically
+                  <code class="code-snippet">click</code> events, using
+                  <code class="code-snippet">addEventListener</code>.
+                </li>
+                <li>
+                  <strong>Dynamic Updates:</strong> You updated the content on
+                  the page by changing the
+                  <code class="code-snippet">textContent</code> of elements.
+                </li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+              <h4 class="font-semibold text-slate-800">Developer Workflow</h4>
+              <ul class="list-disc pl-5 mt-2 text-sm space-y-1 text-slate-600">
+                <li>
+                  <strong>Algorithm Design:</strong> You broke down the problem
+                  into logical steps before writing code.
+                </li>
+                <li>
+                  <strong>HTML Structure:</strong> You used IDs and classes to
+                  create a selectable and well-structured document.
+                </li>
+                <li>
+                  <strong>Debugging:</strong> You learned how
+                  <code class="code-snippet">console.log()</code> is a vital
+                  tool for inspecting variables and understanding code flow.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="mt-8">
+            With these skills, you're now well-equipped to tackle the practical
+            projects and build even more exciting applications. Keep practicing!
+          </p>
+        </section>
+
+        <!-- NEW PRACTICE EXERCISES SECTION -->
+        <section id="exercises" class="content-section prose max-w-none hidden">
+          <div
+            class="not-prose relative bg-gradient-to-br from-slate-50 to-gray-50 border border-slate-200 p-8 rounded-xl mb-12"
+          >
+            <h1 class="text-4xl font-bold text-slate-900 tracking-tight">
+              🧠 Practice Exercises
+            </h1>
+            <p class="text-slate-600 mt-2 text-lg">
+              Apply what you've learned with these interactive challenges.
+            </p>
+          </div>
+
+          <div class="space-y-12">
+            <!-- Exercise 1: Simple Login -->
+            <div>
+              <h3
+                class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mb-2 border-b pb-2"
+              >
+                <span class="text-indigo-500 font-bold">1.</span>
+                <span>Simple Login Check</span>
+              </h3>
+              <p class="mb-4">
+                Use an <code class="code-snippet">if/else</code> statement to
+                check user credentials.
+              </p>
+              <div class="not-prose bg-white p-6 border rounded-lg shadow-sm">
+                <input
+                  type="text"
+                  id="username-input"
+                  placeholder="Username (hint: admin)"
+                  class="border p-2 rounded w-full mb-2"
+                />
+                <input
+                  type="password"
+                  id="password-input-ex1"
+                  placeholder="Password (hint: 1234)"
+                  class="border p-2 rounded w-full mb-2"
+                />
+                <button
+                  id="login-btn"
+                  class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 shadow-sm"
+                >
+                  Login
+                </button>
+                <p id="login-result" class="mt-4 font-medium"></p>
+              </div>
+            </div>
+
+            <!-- Exercise 2: Random Color Generator -->
+            <div>
+              <h3
+                class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mb-2 border-b pb-2"
+              >
+                <span class="text-indigo-500 font-bold">2.</span>
+                <span>Random Background Color</span>
+              </h3>
+              <p class="mb-4">
+                Combine <code class="code-snippet">Math.random()</code> with a
+                <code class="code-snippet">for</code> loop to generate a random
+                hex color.
+              </p>
+              <div
+                class="not-prose bg-white p-6 border rounded-lg shadow-sm text-center"
+              >
+                <button
+                  id="color-btn"
+                  class="bg-slate-700 text-white px-6 py-3 text-lg rounded-md hover:bg-slate-800 shadow-sm"
+                >
+                  Change Color
+                </button>
+                <p class="mt-4">
+                  Current Color:
+                  <span
+                    id="color-result"
+                    class="font-mono p-1 bg-slate-100 rounded"
+                    >#f8fafc</span
+                  >
+                </p>
+              </div>
+            </div>
+
+            <!-- Exercise 3: Vowel Counter -->
+            <div>
+              <h3
+                class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mb-2 border-b pb-2"
+              >
+                <span class="text-indigo-500 font-bold">3.</span>
+                <span>Vowel Counter</span>
+              </h3>
+              <p class="mb-4">
+                Use a <code class="code-snippet">for...of</code> loop and an
+                <code class="code-snippet">if</code> condition to count the
+                vowels in a string.
+              </p>
+              <div class="not-prose bg-white p-6 border rounded-lg shadow-sm">
+                <textarea
+                  id="vowel-input"
+                  placeholder="Type some text here..."
+                  class="border p-2 rounded w-full h-24 mb-2"
+                ></textarea>
+                <button
+                  id="vowel-btn"
+                  class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 shadow-sm"
+                >
+                  Count Vowels
+                </button>
+                <p id="vowel-result" class="mt-4 font-medium"></p>
+              </div>
+            </div>
+
+            <!-- Exercise 4: Simple To-Do List -->
+            <div>
+              <h3
+                class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mb-2 border-b pb-2"
+              >
+                <span class="text-indigo-500 font-bold">4.</span>
+                <span>Simple To-Do List</span>
+              </h3>
+              <p class="mb-4">
+                Practice DOM manipulation by dynamically creating and adding
+                elements to a list.
+              </p>
+              <div class="not-prose bg-white p-6 border rounded-lg shadow-sm">
+                <div class="flex space-x-2">
+                  <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="New task..."
+                    class="border p-2 rounded w-full"
+                  />
+                  <button
+                    id="todo-btn"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 shadow-sm"
+                  >
+                    Add
+                  </button>
+                </div>
+                <ul id="todo-list" class="mt-4 list-disc pl-5 space-y-2">
+                  <!-- Tasks will be added here -->
+                </ul>
+              </div>
+            </div>
+
+            <!-- Exercise 5: Coin Flip Game -->
+            <div>
+              <h3
+                class="flex items-center space-x-2 text-xl font-semibold text-slate-800 mb-2 border-b pb-2"
+              >
+                <span class="text-indigo-500 font-bold">5.</span>
+                <span>Coin Flip Game</span>
+              </h3>
+              <p class="mb-4">
+                Use <code class="code-snippet">Math.random()</code> and a
+                conditional (if/else or ternary) to build a simple guessing
+                game.
+              </p>
+              <div
+                class="not-prose bg-white p-6 border rounded-lg shadow-sm text-center"
+              >
+                <p class="mb-4">Guess the outcome of the coin flip:</p>
+                <div class="flex justify-center space-x-4">
+                  <button
+                    data-choice="Heads"
+                    class="coin-btn bg-blue-500 text-white px-6 py-3 text-lg rounded-full hover:bg-blue-600 shadow-md"
+                  >
+                    Heads
+                  </button>
+                  <button
+                    data-choice="Tails"
+                    class="coin-btn bg-purple-500 text-white px-6 py-3 text-lg rounded-full hover:bg-purple-600 shadow-md"
+                  >
+                    Tails
+                  </button>
+                </div>
+                <p id="coin-result" class="mt-6 text-xl font-semibold"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Code Block Copy Functionality ---
+        const allCodeContainers = document.querySelectorAll(".code-container");
+
+        allCodeContainers.forEach((container) => {
+          const copyButton = container.querySelector(".copy-btn");
+          const codeEl = container.querySelector("code");
+
+          if (copyButton && codeEl) {
+            copyButton.addEventListener("click", () => {
+              const codeText = codeEl.innerText;
+              navigator.clipboard.writeText(codeText).then(() => {
+                copyButton.textContent = "Copied!";
+                copyButton.classList.add("copied");
+                setTimeout(() => {
+                  copyButton.textContent = "Copy";
+                  copyButton.classList.remove("copied");
+                }, 2000);
+              });
+            });
+          }
+        });
+
+        // --- Core Navigation Logic ---
+        const navLinks = document.querySelectorAll(".nav-link");
+        const contentSections = document.querySelectorAll(".content-section");
+
+        document
+          .getElementById("sidebar-nav")
+          .addEventListener("click", (e) => {
+            if (e.target.matches(".nav-link")) {
+              e.preventDefault();
+              const targetId = e.target.dataset.target;
+              navLinks.forEach((link) => link.classList.remove("active"));
+              e.target.classList.add("active");
+              contentSections.forEach((section) => {
+                section.classList.toggle("hidden", section.id !== targetId);
+              });
+              window.scrollTo(0, 0);
+            }
+          });
+
+        // --- Practice Exercises Logic ---
+
+        // 1. Simple Login
+        document.getElementById("login-btn").addEventListener("click", () => {
+          const usernameInput = document.getElementById("username-input").value;
+          const passwordInput =
+            document.getElementById("password-input-ex1").value;
+          const resultEl = document.getElementById("login-result");
+
+          // Simple validation logic
+          if (usernameInput === "admin" && passwordInput === "1234") {
+            resultEl.textContent = "✅ Welcome, admin!";
+            resultEl.className = "mt-4 font-medium text-green-600";
+          } else {
+            resultEl.textContent = "❌ Invalid username or password.";
+            resultEl.className = "mt-4 font-medium text-red-500";
+          }
+        });
+
+        // 2. Random Color Generator
+        document.getElementById("color-btn").addEventListener("click", () => {
+          const hexChars = "0123456789ABCDEF";
+          let hexColor = "#";
+          for (let i = 0; i < 6; i++) {
+            hexColor += hexChars[Math.floor(Math.random() * 16)];
+          }
+
+          document.body.style.backgroundColor = hexColor;
+          document.getElementById("color-result").textContent = hexColor;
+        });
+
+        // 3. Vowel Counter
+        document.getElementById("vowel-btn").addEventListener("click", () => {
+          const text = document
+            .getElementById("vowel-input")
+            .value.toLowerCase();
+          const vowels = "aeiou";
+          let count = 0;
+
+          for (const char of text) {
+            if (vowels.includes(char)) {
+              count++;
+            }
+          }
+
+          const resultEl = document.getElementById("vowel-result");
+          resultEl.textContent = `Found ${count} vowel(s).`;
+        });
+
+        // 4. Simple To-Do List
+        document.getElementById("todo-btn").addEventListener("click", () => {
+          const input = document.getElementById("todo-input");
+          const list = document.getElementById("todo-list");
+          const taskText = input.value.trim();
+
+          if (taskText !== "") {
+            const newItem = document.createElement("li");
+            newItem.textContent = taskText;
+            list.appendChild(newItem);
+            input.value = ""; // Clear the input
+            input.focus();
+          }
+        });
+
+        // 5. Coin Flip Game
+        document.querySelectorAll(".coin-btn").forEach((button) => {
+          button.addEventListener("click", (e) => {
+            const playerChoice = e.target.dataset.choice;
+            const resultEl = document.getElementById("coin-result");
+
+            // 0 for Heads, 1 for Tails
+            const randomNumber = Math.floor(Math.random() * 2);
+            const computerChoice = randomNumber === 0 ? "Heads" : "Tails";
+
+            let outcomeMessage;
+            if (playerChoice === computerChoice) {
+              outcomeMessage = "You Win! 🎉";
+              resultEl.className = "mt-6 text-xl font-semibold text-green-600";
+            } else {
+              outcomeMessage = "You Lose! 😞";
+              resultEl.className = "mt-6 text-xl font-semibold text-red-500";
+            }
+
+            resultEl.textContent = `Computer chose ${computerChoice}. ${outcomeMessage}`;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
